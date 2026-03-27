@@ -941,3 +941,14 @@ Step 4: Internet ON — syncing queue
 **Why:** Fixed delay hammers the server when it's under load. Linear backoff can take too long for early retries. Exponential backoff with a cap balances fast recovery for transient errors with server protection under sustained failure.
 
 **Rejected:** Immediate retry — would thrash the network and drain battery. Infinite retry — could spin forever; capped at 5 per session with persistence to next launch.
+
+## 📸 Screenshots
+
+### ➕ Add Task Screen
+![Add Task](screenshots/add_task.png)
+
+### 🔄 Sync Popup
+![Sync Popup](screenshots/sync_popup.png)
+
+### 📋 Task Page
+![Task Page](screenshots/task_page.png)
