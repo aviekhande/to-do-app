@@ -1,26 +1,57 @@
-name: to_do
-description: "A new Flutter project."
+name: todo_offline_first
+description: "Production-grade Offline-First To-Do App with Firebase & Sqflite"
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.1
+  sdk: ^3.5.0
 
 dependencies:
-  auto_route: ^11.1.0
-  equatable: ^2.0.8
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
-  flutter_screenutil: ^5.9.3
-  get_it: ^9.2.1
+
+  # State Management
+  flutter_bloc: ^8.1.6
+  bloc: ^8.1.4
+  equatable: ^2.0.5
+
+  # Dependency Injection
+  get_it: ^7.7.0
+
+  # Local Storage
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+
+  # Firebase
+  firebase_core: ^3.6.0
+  cloud_firestore: ^5.4.4
+  firebase_auth: ^5.3.1
+
+  # Network
+  dio: ^5.7.0
+  connectivity_plus: ^6.0.5
+
+  # Utilities
+  uuid: ^4.5.0
+  crypto: ^3.0.5
+  logger: ^2.4.0
+  intl: ^0.19.0
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
-  auto_route_generator: ^10.5.0
-  build_runner: ^2.4.6
+  flutter_lints: ^4.0.0
+  mocktail: ^1.0.4
+  # Allows SQLite tests on desktop/CI without a physical device
+  sqflite_common_ffi: ^2.3.4+1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/app_logo.png"
 
 flutter:
   uses-material-design: true
+

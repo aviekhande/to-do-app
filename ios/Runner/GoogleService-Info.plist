@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyDCitALMu-Cq1oGFCj-KNWQqfewRExwcmc</string>
+	<string>AIzaSyCoTXq5GY1VGOVHfrJJwPoYY5e7OV8V-Ec</string>
 	<key>GCM_SENDER_ID</key>
-	<string>698147218050</string>
+	<string>136064418126</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.toDo</string>
+	<string>com.app.todo</string>
 	<key>PROJECT_ID</key>
-	<string>to-do-app-1cc13</string>
+	<string>to-do-d27e9</string>
 	<key>STORAGE_BUCKET</key>
-	<string>to-do-app-1cc13.firebasestorage.app</string>
+	<string>to-do-d27e9.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:698147218050:ios:f0d1476f63483f866cca9b</string>
+	<string>1:136064418126:ios:ffe7b1cb123e86f2321e1f</string>
 </dict>
 </plist>

@@ -1,100 +1,83 @@
+// lib/main.dart
+//
+// App entry point:
+//  1. Initialize Firebase
+//  2. Wire dependency graph (get_it)
+//  3. Run SyncService to flush any queued offline ops
+//  4. Start NetworkBloc to watch connectivity changes
+//  5. Render app
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'core/config/app_bloc_observer.dart';
-import 'core/constants/app_strings.dart';
-import 'core/routes/app_router.dart';
-import 'core/theme/colors.dart';
-import 'init_dependencies.dart';
+import 'package:todo_offline_first/core/logger/app_logger.dart';
+import 'package:todo_offline_first/features/home/data/queue/sync_service.dart';
+import 'package:todo_offline_first/init_dependencies/init_dependencies.dart.dart';
+import 'package:todo_offline_first/features/home/presentation/bloc/network_bloc.dart';
+import 'package:todo_offline_first/features/home/presentation/pages/task_list_page.dart';
+
+import 'features/home/presentation/bloc/task_bloc.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitDown,
     DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
   ]);
 
-  // INIT APP DEPENDENCIES
+  // 1. Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  AppLogger.i('Firebase initialized');
+
+  // 2. Dependency graph
   await initDependencies();
+  AppLogger.i('Dependencies wired');
 
-  Bloc.observer = AppBlocObserver();
+  // 3. Flush any queued offline operations from the previous session
+  //    (Requirement : queue survives app restart)
+  await serviceLocator<SyncService>().processPendingQueue();
 
-  runApp(MyApp());
+  // 4. Start network observation
+  serviceLocator<NetworkBloc>().add(StartNetworkObservation());
+
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) =>
+              serviceLocator<TaskBloc>()..add(const LoadTasksEvent()),
+        ),
+        BlocProvider.value(value: serviceLocator<NetworkBloc>()),
+      ],
+      child: const TodoApp(),
+    ),
+  );
 }
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  @override
-  void initState() {
-    super.initState();
-    // context.read<NetworkBloc>().add(NetworkObserve());
-    // _preloadMultipleSvgs();
-    // _preloadSvg();
-  }
-
+class TodoApp extends StatelessWidget {
+  const TodoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final appRouter = serviceLocator<AppRouter>();
-    // final screenWidth = MediaQuery.of(context).size.width;
-    // final screenHeight = MediaQuery.of(context).size.height;
-    // final pixelRatio = MediaQuery.of(context).devicePixelRatio;
-
-    // final appRouter = serviceLocator<AppRouter>();
-    return ScreenUtilInit(
-      designSize: const Size(412, 917),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      ensureScreenSize: true,
-      useInheritedMediaQuery: true,
-      child: SafeArea(
-        bottom: true,
-        top: false,
-        left: false,
-        right: false,
-        child: GestureDetector(
-          onTap: () {
-            FocusManager.instance.primaryFocus?.unfocus();
-          },
-          child: MaterialApp.router(
-            builder: (context, child) {
-              return AnnotatedRegion<SystemUiOverlayStyle>(
-                value: const SystemUiOverlayStyle(
-                  statusBarColor: Colors.transparent,
-                  statusBarIconBrightness: Brightness.light, // Android
-                  statusBarBrightness: Brightness.dark, // iOS
-                ),
-                child: MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: TextScaler.linear(0.94)),
-                  child: child!,
-                ),
-              );
-            },
-            debugShowCheckedModeBanner: false,
-            routerConfig: appRouter.config(
-              navigatorObservers: () => [
-                // serviceLocator<AnalyticsService>().getAnalyticsObserver(),
-              ],
-            ),
-            title: AppStrings.kAppTitle,
-            theme: ThemeData(
-              scaffoldBackgroundColor: AppColors.kColorPrimaryBg,
-              colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-            ),
+    return BlocProvider.value(
+      value: serviceLocator<NetworkBloc>(),
+      child: MaterialApp(
+        title: 'ToDo',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          scaffoldBackgroundColor: const Color(0xFF0D1117),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF607BFF),
+            brightness: Brightness.dark,
           ),
         ),
+        home: const TaskListPage(),
       ),
     );
   }
