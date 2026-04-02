@@ -945,10 +945,10 @@ Step 4: Internet ON — syncing queue
 ## 📸 Screenshots
 
 ### ➕ Add Task Screen
-![Add Task](screenshots/add_task.png)
+![Add Task](assets/screenshots/add_task.png)
 
 ### 🔄 Sync Popup
-![Sync Popup](screenshots/sync_popup.png)
+![Sync Popup](assets/screenshots/sync_popup.png)
 
 ### 📋 Task Page
-![Task Page](screenshots/task_page.png)
+![Task Page](assets/screenshots/task_page.png)
