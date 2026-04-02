@@ -7,6 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_offline_first/features/home/domain/entities/task_entity.dart';
 import 'package:todo_offline_first/features/home/presentation/bloc/task_bloc.dart';
 
+import '../bloc/task_event.dart';
+
 class AddTaskDialog extends StatefulWidget {
   /// If non-null, the dialog is in edit mode.
   final TaskEntity? task;

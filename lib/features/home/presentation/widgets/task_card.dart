@@ -12,6 +12,8 @@ import 'package:todo_offline_first/features/home/domain/entities/task_entity.dar
 import 'package:todo_offline_first/features/home/presentation/bloc/task_bloc.dart';
 import 'package:todo_offline_first/features/home/presentation/widgets/add_task_dialog.dart';
 
+import '../bloc/task_event.dart';
+
 class TaskCard extends StatelessWidget {
   final TaskEntity task;
 

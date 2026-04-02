@@ -4,7 +4,6 @@
 // No "part of" directives needed this way.
 
 import 'dart:async';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:uuid/uuid.dart';
 
@@ -13,101 +12,10 @@ import 'package:todo_offline_first/features/home/data/queue/sync_service.dart';
 import 'package:todo_offline_first/features/home/domain/entities/task_entity.dart';
 import 'package:todo_offline_first/features/home/domain/usecases/task_usecases.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// EVENTS
-// ─────────────────────────────────────────────────────────────────────────────
+import 'task_event.dart';
+import 'task_state.dart';
 
-abstract class TaskEvent extends Equatable {
-  const TaskEvent();
-  @override
-  List<Object?> get props => [];
-}
 
-class LoadTasksEvent extends TaskEvent {
-  const LoadTasksEvent();
-}
-
-class AddTaskEvent extends TaskEvent {
-  final String title;
-  final String description;
-  const AddTaskEvent({required this.title, required this.description});
-  @override
-  List<Object?> get props => [title, description];
-}
-
-class ToggleTaskEvent extends TaskEvent {
-  final TaskEntity task;
-  const ToggleTaskEvent(this.task);
-  @override
-  List<Object?> get props => [task];
-}
-
-class UpdateTaskEvent extends TaskEvent {
-  final TaskEntity task;
-  const UpdateTaskEvent(this.task);
-  @override
-  List<Object?> get props => [task];
-}
-
-class DeleteTaskEvent extends TaskEvent {
-  final String taskId;
-  const DeleteTaskEvent(this.taskId);
-  @override
-  List<Object?> get props => [taskId];
-}
-
-class TasksSyncedEvent extends TaskEvent {
-  final List<TaskEntity> tasks;
-  const TasksSyncedEvent(this.tasks);
-  @override
-  List<Object?> get props => [tasks];
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// STATES
-// ─────────────────────────────────────────────────────────────────────────────
-
-abstract class TaskState extends Equatable {
-  const TaskState();
-  @override
-  List<Object?> get props => [];
-}
-
-class TaskInitial extends TaskState {}
-
-class TaskLoaded extends TaskState {
-  final List<TaskEntity> tasks;
-  final bool isSyncing;
-  final String? errorMessage;
-
-  const TaskLoaded({
-    required this.tasks,
-    this.isSyncing = false,
-    this.errorMessage,
-  });
-
-  TaskLoaded copyWith({
-    List<TaskEntity>? tasks,
-    bool? isSyncing,
-    String? errorMessage,
-  }) {
-    return TaskLoaded(
-      tasks: tasks ?? this.tasks,
-      isSyncing: isSyncing ?? this.isSyncing,
-      errorMessage: errorMessage,
-    );
-  }
-
-  @override
-  List<Object?> get props => [tasks, isSyncing, errorMessage];
-}
-
-class TaskError extends TaskState {
-  final String message;
-  const TaskError(this.message);
-  @override
-  List<Object?> get props => [message];
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BLOC

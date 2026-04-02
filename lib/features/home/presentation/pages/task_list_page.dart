@@ -10,6 +10,9 @@ import 'package:todo_offline_first/features/home/presentation/widgets/add_task_d
 import 'package:todo_offline_first/features/home/presentation/widgets/sync_status_banner.dart';
 import 'package:todo_offline_first/features/home/presentation/widgets/task_card.dart';
 
+import '../bloc/task_event.dart';
+import '../bloc/task_state.dart';
+
 class TaskListPage extends StatelessWidget {
   const TaskListPage({super.key});
 
@@ -191,7 +194,8 @@ class _TaskList extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   _StatChip(
-                    label: '${tasks.where((t) => !t.isCompleted).length} pending',
+                    label:
+                        '${tasks.where((t) => !t.isCompleted).length} pending',
                     color: const Color(0xFFE57373),
                   ),
                 ],

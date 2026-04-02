@@ -5,7 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:todo_offline_first/features/home/presentation/bloc/network_bloc.dart';
+import 'package:todo_offline_first/core/common/bloc/network_bloc.dart';
 
 class SyncStatusBanner extends StatelessWidget {
   const SyncStatusBanner({super.key});

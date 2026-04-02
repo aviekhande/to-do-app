@@ -15,10 +15,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_offline_first/core/logger/app_logger.dart';
 import 'package:todo_offline_first/features/home/data/queue/sync_service.dart';
 import 'package:todo_offline_first/init_dependencies/init_dependencies.dart.dart';
-import 'package:todo_offline_first/features/home/presentation/bloc/network_bloc.dart';
+import 'package:todo_offline_first/core/common/bloc/network_bloc.dart';
 import 'package:todo_offline_first/features/home/presentation/pages/task_list_page.dart';
 
 import 'features/home/presentation/bloc/task_bloc.dart';
+import 'features/home/presentation/bloc/task_event.dart';
 import 'firebase_options.dart';
 
 void main() async {

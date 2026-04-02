@@ -18,7 +18,7 @@ import 'package:todo_offline_first/features/home/data/queue/sync_service.dart';
 import 'package:todo_offline_first/features/home/data/repositories/task_repository_impl.dart';
 import 'package:todo_offline_first/features/home/domain/repositories/task_repository.dart';
 import 'package:todo_offline_first/features/home/domain/usecases/task_usecases.dart';
-import 'package:todo_offline_first/features/home/presentation/bloc/network_bloc.dart';
+import 'package:todo_offline_first/core/common/bloc/network_bloc.dart';
 import 'package:todo_offline_first/features/home/presentation/bloc/task_bloc.dart';
 
 final serviceLocator = GetIt.instance;
